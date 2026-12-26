@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art portfolio</title>
+
+<script>
+/* ==================================================================
+   EDIT THIS PART TO MAKE THE SITE YOURS
+   ==================================================================
+
+   HOW TO ADD YOUR PICTURES
+   1. Make a folder called  images  next to this file.
+   2. Put your ten pictures in it, named art1.jpg, art2.jpg ... art10.jpg
+      and a photo or drawing of yourself named me.jpg
+      (.png, .jpeg, .webp and .gif files work too)
+   3. Refresh the page. Each picture replaces its placeholder.
+
+   HOW TO CHANGE THE WORDS
+   Only change what is between the ` ` marks, and keep the comma
+   at the end of the line.
+*/
+
+const SITE = {
+
+  studio:  `Your Studio`,          // top left corner
+
+  // The two giant words on the first screen
+  word1:   `Made`,
+  word2:   `By hand.`,
+  tagline: `Paintings, drawings, digital work`,
+
+  // About me
+  aboutTitle: `About me`,
+  about: `Hi, I'm Your Name. Write a few sentences about yourself here. What do you make, what do you use to make it, and what keeps you coming back to it?`,
+  portrait: `images/me.jpg`,       // delete the text between the marks for no picture
+  facts: [
+    { label: `Based in`,    value: `Your city` },
+    { label: `Works with`,  value: `Pencil, ink, Photoshop` },
+    { label: `Open to`,     value: `Commissions and collaborations` },
+  ],
+
+  // The gallery
+  workTitle: `Work`,
+
+  // What I do. Add or delete lines as you like.
+  servicesTitle: `What I do`,
+  services: [
+    { name: `Illustration`,     text: `One sentence about the kind of illustration you make.` },
+    { name: `Character design`, text: `One sentence about the characters you design.` },
+    { name: `Game art`,         text: `One sentence about the art you make for games.` },
+  ],
+
+  // Contact
+  contactTitle: `Say hello.`,
+  email: `you@example.com`,
+  links: [
+    { name: `Instagram`,  url: `https://www.instagram.com/` },
+    { name: `ArtStation`, url: `https://www.artstation.com/` },
+  ],
+
+  // Your ten artworks. The first one is the picture that
+  // grows between the two big words as you scroll.
+  // To reorder the gallery, move a whole { ... } block up or down.
+  artworks: [
+    {
+      file:   `images/art1.jpg`,
+      title:  `Title of artwork 1`,
+      medium: `Oil on canvas`,
+      year:   `2026`,
+      story:  `Say something about this piece: where the idea came from, or how you made it.`,
+    },
+    {
+      file:   `images/art2.jpg`,
+      title:  `Title of artwork 2`,
+      medium: `Digital painting`,
+      year:   `2026`,
+      story:  `Say something about this piece.`,
+    },
+    {
+      file:   `images/art3.jpg`,
+      title:  `Title of artwork 3`,
+      medium: `Watercolor`,
+      year:   `2026`,
+      story:  `Say something about this piece.`,
+    },
+    {
+      file:   `images/art4.jpg`,
+      title:  `Title of artwork 4`,
+      medium: `Ink on paper`,
+      year:   `2026`,
+      story:  `Say something about this piece.`,
+    },
+    {
+      file:   `images/art5.jpg`,
+      title:  `Title of artwork 5`,
+      medium: `Acrylic`,
+      year:   `2025`,
+      story:  `Say something about this piece.`,
+    },
+    {
+      file:   `images/art6.jpg`,
+      title:  `Title of artwork 6`,
+      medium: `Pencil`,
+      year:   `2025`,
+      story:  `Say something about this piece.`,
+    },
+    {
+      file:   `images/art7.jpg`,
+      title:  `Title of artwork 7`,
+      medium: `Pixel art`,
+      year:   `2025`,
+      story:  `Say something about this piece.`,
+    },
+    {
+      file:   `images/art8.jpg`,
+      title:  `Title of artwork 8`,
+      medium: `Collage`,
+      year:   `2025`,
+      story:  `Say something about this piece.`,
+    },
+    {
+      file:   `images/art9.jpg`,
+      title:  `Title of artwork 9`,
+      medium: `Gouache`,
+      year:   `2024`,
+      story:  `Say something about this piece.`,
+    },
+    {
+      file:   `images/art10.jpg`,
+      title:  `Title of artwork 10`,
+      medium: `Mixed media`,
+      year:   `2024`,
+      story:  `Say something about this piece.`,
+    },
+  ],
+};
+
+/* ==================================================================
+   END OF THE EASY PART
+   Everything below is the design (CSS), the page (HTML) and the code
+   that runs the scrolling. Change it if you like, but you don't have to.
+   ================================================================== */
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Forum&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* Colors */
+    --black: #000;
+    --silver: #CFCFCF;     /* big lettering, and the contact section */
+    --white: #F4F4F4;      /* reading text */
+    --grey: #B0B0B0;       /* small details */
+    --line: #333;
+
+    /* Fonts */
+    --display: "Forum", "Optima", "Palatino Linotype", Georgia, serif;
+    --type: "Cutive Mono", "Courier New", monospace;
+
+    --edge: clamp(20px, 2.2vw, 40px);     /* page edge */
+    --inset: clamp(20px, 13vw, 240px);    /* where the big words start */
+    --bar: 64px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--bar); background: var(--black); }
+  body {
+    margin: 0;
+    background: var(--black);
+    color: var(--white);
+    font: 400 1.0625rem/1.5 var(--type);
+  }
+  h1, h2, h3, p, figure, dl, dd { margin: 0; font-weight: 400; }
+  a { color: inherit; text-underline-offset: .25em; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Top bar ---------- */
+  .bar {
+    position: fixed;
+    z-index: 5;
+    inset: 0 0 auto;
+    min-height: var(--bar);
+    display: flex;
+    align-items: center;
+    gap: 6px 32px;
+    padding: 10px var(--edge);
+    background: var(--black);
+    text-transform: uppercase;
+  }
+  .bar a { text-decoration: none; }
+  .bar a:hover { text-decoration: underline; }
+  .bar .studio { font-size: 1.6rem; line-height: 1.2; }
+  .bar nav { display: flex; gap: 28px; }
+  .bar nav a { padding: 8px 0; }
+  .bar .pill {
+    margin-left: auto;
+    padding: 5px 16px 4px;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+  }
+  .bar .pill:hover { background: var(--white); color: var(--black); text-decoration: none; }
+
+  /* ---------- First screen ----------
+     --p goes from 0 to 1 while you scroll through this section.
+     The words slide apart and the first picture grows into the gap. */
+  .opening { height: 240vh; }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh; height: 100svh;
+    overflow: hidden;
+  }
+  .stage h1 {
+    font: 400 12vw/.9 var(--display);
+    color: var(--silver);
+    text-transform: uppercase;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .stage h1 span { position: absolute; z-index: 2; will-change: transform; }
+  .w1 { left: var(--inset); top: calc(var(--bar) + 6vh); transform: translateX(calc(var(--p, 0) * -105vw)); }
+  .w2 { right: var(--inset); bottom: 12vh; transform: translateX(calc(var(--p, 0) * 105vw)); }
+  .tagline {
+    position: absolute;
+    left: var(--inset); bottom: 5vh;
+    max-width: 60vw;
+    text-transform: uppercase;
+    opacity: calc(1 - var(--p, 0) * 3);
+  }
+  .stage .work {
+    position: absolute;
+    left: 50%; top: calc(50% + var(--bar) / 2);
+    width: min(92vw, calc((100vh - var(--bar) - 110px) * var(--r, 1.5)));
+    transform: translate(-50%, -50%) scale(calc(var(--from) + (1 - var(--from)) * var(--p, 0)));
+    --from: .3;
+  }
+  .stage .work figcaption {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    opacity: calc((var(--p, 0) - .85) * 7);
+  }
+
+  /* ---------- Shared headings ---------- */
+  h2 {
+    font: 400 clamp(3.4rem, 11vw, 11rem)/.92 var(--display);
+    color: var(--silver);
+    text-transform: uppercase;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- About me ---------- */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(40px, 6vw, 96px);
+    padding: 22vh var(--edge) 16vh var(--inset);
+  }
+  .about h2 { grid-column: 1 / -1; }
+  .about .text {
+    font: 400 clamp(1.6rem, 2.7vw, 2.9rem)/1.25 var(--display);
+    white-space: pre-line;
+  }
+  .about .text span { transition: opacity .35s; }
+  .about .text span.dim { opacity: .3; }
+  .about img { display: block; width: 100%; max-height: 80vh; object-fit: cover; }
+  .facts { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+  .facts div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 24px;
+    padding: 14px 0 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .facts dt { color: var(--grey); }
+
+  /* ---------- Work ---------- */
+  .gallery { padding: 12vh var(--edge) 18vh; }
+  .gallery h2 { padding-left: calc(var(--inset) - var(--edge)); margin-bottom: 12vh; }
+  .rows { display: grid; gap: clamp(90px, 18vh, 200px); }
+  .row { display: flex; justify-content: space-between; align-items: flex-start; }
+  .row .work { width: var(--w); max-width: calc(var(--r, 1) * 88vh); margin-top: var(--drop, 0); }
+  .row.a .work:first-child { --w: 50%; }
+  .row.a .work:last-child  { --w: 38%; --drop: 26vh; }
+  .row.b .work:first-child { --w: 36%; --drop: 20vh; }
+  .row.b .work:last-child  { --w: 54%; }
+  .row.solo { justify-content: center; }
+  .row.solo .work { --w: 76%; }
+
+  .work button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .work img { display: block; width: 100%; aspect-ratio: var(--r, 1); }
+  .work figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 12px;
+  }
+  .work figcaption b { font-weight: 400; text-transform: uppercase; overflow-wrap: anywhere; min-width: 0; }
+  .work figcaption span { color: var(--grey); text-align: right; }
+
+  /* ---------- What I do ---------- */
+  .services { padding: 10vh var(--edge) 20vh var(--inset); }
+  .services h2 { margin-bottom: 9vh; }
+  .services li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 40px;
+    align-items: baseline;
+    padding: 26px 0 22px;
+    border-top: 1px solid var(--line);
+  }
+  .services ul, .contact ul { list-style: none; margin: 0; padding: 0; }
+  .services h3 { font: 400 clamp(1.9rem, 3.6vw, 3.6rem)/1.05 var(--display); color: var(--silver); }
+  .services p { max-width: 34em; }
+
+  /* ---------- Contact: the page turns silver ---------- */
+  .contact {
+    min-height: calc(100vh - var(--bar));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12vh;
+    padding: 10vh var(--inset) 9vh;
+    background: var(--silver);
+    color: var(--black);
+  }
+  .contact h2 { color: var(--black); }
+  .contact .reach { text-align: right; }
+  .contact .email {
+    font: 400 clamp(1.7rem, 5vw, 5rem)/1.1 var(--display);
+    text-decoration-thickness: 1px;
+    overflow-wrap: anywhere;
+  }
+  .contact ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 32px; margin-top: 28px; text-transform: uppercase; }
+  .contact li a { display: inline-block; padding: 6px 0; }
+
+  /* ---------- Large view ---------- */
+  dialog {
+    width: 100vw; height: 100vh; height: 100dvh;
+    max-width: none; max-height: none;
+    margin: 0; border: 0;
+    padding: 16px var(--edge) 24px;
+    background: var(--black);
+    color: var(--white);
+  }
+  dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px; }
+  .controls { display: flex; gap: 8px; }
+  .controls button {
+    padding: 7px 16px 6px;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    background: none;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .controls button:hover { background: var(--white); color: var(--black); }
+  .controls .close { margin-left: auto; }
+  dialog img { width: 100%; height: 100%; object-fit: contain; }
+  .card { justify-self: center; width: 100%; max-width: 44rem; max-height: 30vh; overflow: auto; text-align: center; }
+  .card b { display: block; font: 400 2rem/1.15 var(--display); color: var(--silver); }
+  .card span { color: var(--grey); }
+  .card p { margin-top: 8px; white-space: pre-line; }
+
+  .typo { padding: 48px var(--edge); font-size: 1.3rem; max-width: 40em; }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 760px) {
+    :root { --bar: 92px; --inset: 20px; }
+    .bar { flex-wrap: wrap; align-content: center; }
+    .bar .studio { font-size: 1.3rem; }
+    .bar nav { order: 3; width: 100%; }
+    .bar nav a { padding: 2px 0; }
+    .stage .work { --from: .62; }
+    .stage .work figcaption, .row .work figcaption { display: block; }
+    .work figcaption span { display: block; text-align: left; }
+    .tagline { max-width: none; right: 20px; }
+    .about { grid-template-columns: minmax(0, 1fr); padding-top: 14vh; }
+    .rows { gap: 64px; }
+    .row { flex-direction: column; gap: 64px; }
+    .row .work { width: 100%; max-width: none; margin-top: 0; }
+    .row .work:nth-child(even) { width: 82%; align-self: flex-end; }
+    .services li { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* For people who turn animations off: the first screen stays still. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .opening { height: auto; }
+    .about .text span { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="typo" class="typo" hidden>
+  The page can't load because of a small typing mistake in the edit section.
+  Check that every line there still has both of its ` marks and the comma at the end.
+</div>
+
+<div id="page">
+  <header class="bar">
+    <a class="studio" id="studio" href="#top"></a>
+    <nav aria-label="Page sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#services" id="services-link">Services</a>
+    </nav>
+    <a class="pill" href="#contact">Contact</a>
+  </header>
+
+  <main id="top">
+    <section class="opening" id="opening">
+      <div class="stage" id="stage">
+        <h1><span class="w1" id="word1"></span> <span class="w2" id="word2"></span></h1>
+        <p class="tagline" id="tagline"></p>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2 id="about-title"></h2>
+      <p class="text" id="about-text"></p>
+      <img id="portrait" alt="Portrait of the artist">
+      <dl class="facts" id="facts"></dl>
+    </section>
+
+    <section class="gallery" id="work">
+      <h2 id="work-title"></h2>
+      <div class="rows" id="rows"></div>
+    </section>
+
+    <section class="services" id="services">
+      <h2 id="services-title"></h2>
+      <ul id="services-list"></ul>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <h2 id="contact-title"></h2>
+    <div class="reach">
+      <a class="email" id="email"></a>
+      <ul id="links"></ul>
+    </div>
+  </footer>
+</div>
+
+<dialog id="viewer" aria-label="Artwork, large view">
+  <div class="controls">
+    <button type="button" id="prev">Previous</button>
+    <button type="button" id="next">Next</button>
+    <button type="button" id="close" class="close">Close</button>
+  </div>
+  <img id="viewer-img" alt="">
+  <div class="card" id="viewer-card" aria-live="polite"></div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+/* If the edit section has a typo, say so instead of showing a blank page. */
+if (typeof SITE === "undefined") {
+  $("page").hidden = true;
+  $("typo").hidden = false;
+} else {
+  start();
+}
+
+function start() {
+  document.title = SITE.studio;
+  $("studio").textContent = SITE.studio;
+  $("word1").textContent = SITE.word1;
+  $("word2").textContent = SITE.word2;
+  $("tagline").textContent = SITE.tagline;
+
+  /* About me: each word is its own piece so it can light up on scroll */
+  $("about-title").textContent = SITE.aboutTitle;
+  for (const part of SITE.about.split(/(\s+)/)) {
+    $("about-text").append(part.trim() ? el("span", part) : part);
+  }
+  if (SITE.portrait) {
+    const sample = placeholder(10, SITE.portrait);
+    $("portrait").src = sample.src;
+    findPicture(SITE.portrait, found => $("portrait").src = found.src);
+  } else {
+    $("portrait").hidden = true;
+  }
+  for (const f of SITE.facts) {
+    const line = el("div");
+    line.append(el("dt", f.label), el("dd", f.value));
+    $("facts").append(line);
+  }
+  $("facts").hidden = !SITE.facts.length;
+
+  /* What I do */
+  $("services-title").textContent = SITE.servicesTitle;
+  for (const s of SITE.services) {
+    const li = el("li");
+    li.append(el("h3", s.name), el("p", s.text));
+    $("services-list").append(li);
+  }
+  $("services").hidden = $("services-link").hidden = !SITE.services.length;
+
+  /* Contact */
+  $("contact-title").textContent = SITE.contactTitle;
+  $("email").textContent = SITE.email;
+  $("email").href = "mailto:" + SITE.email;
+  for (const l of SITE.links) {
+    const a = el("a", l.name);
+    a.href = l.url;
+    const li = el("li");
+    li.append(a);
+    $("links").append(li);
+  }
+
+  /* Work */
+  $("work-title").textContent = SITE.workTitle;
+  const works = SITE.artworks.map(makeWork);
+  hang(works);
+  setUpViewer(works);
+
+  fitWords();
+  onScroll();
+  addEventListener("resize", () => { fitWords(); onScroll(); });
+  addEventListener("scroll", onScroll, { passive: true });
+  if (document.fonts) document.fonts.ready.then(fitWords);
+}
+
+/* ---------- Scrolling ---------- */
+function onScroll() {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const distance = $("opening").offsetHeight - innerHeight;
+  const p = still || distance <= 0 ? 0 : Math.min(1, Math.max(0, scrollY / (distance * .85)));
+  $("stage").style.setProperty("--p", p.toFixed(4));
+
+  for (const word of $("about-text").children) {
+    word.classList.toggle("dim", !still && word.getBoundingClientRect().top > innerHeight * .72);
+  }
+}
+
+/* Make the two big words as large as the screen allows, whatever they say. */
+function fitWords() {
+  const h1 = $("word1").parentElement;
+  const inset = parseFloat(getComputedStyle($("word1")).left);
+  h1.style.fontSize = "100px";
+  const widest = Math.max($("word1").offsetWidth, $("word2").offsetWidth, 1);
+  const size = (innerWidth - inset * 2) * .98 / widest * 100;
+  h1.style.fontSize = Math.min(size, innerWidth * .24, innerHeight * .25) + "px";
+}
+
+/* ---------- Pictures ---------- */
+
+/* Look for a file. If it isn't a .jpg, try the other common endings. */
+function findPicture(file, use) {
+  const base = file.replace(/\.\w+$/, "");
+  const tries = [file, ...["jpg", "png", "jpeg", "webp", "gif"].map(e => base + "." + e)]
+    .filter((f, n, all) => all.indexOf(f) === n);
+  (function look() {
+    if (!tries.length) return;
+    const test = new Image();
+    test.onload = () => use(test);
+    test.onerror = look;
+    test.src = tries.shift();
+  })();
+}
+
+/* One artwork: picture + caption */
+function makeWork(art, i) {
+  const fig = el("figure", "", "work");
+  const button = el("button");
+  button.type = "button";
+  button.setAttribute("aria-label", "View " + art.title + " larger");
+  const img = el("img");
+  img.alt = art.title;
+  button.append(img);
+
+  const caption = el("figcaption");
+  caption.append(el("b", art.title), detailLine(art));
+  fig.append(button, caption);
+
+  const sample = placeholder(i, art.file);
+  fig.style.setProperty("--r", sample.ratio);
+  img.src = sample.src;
+  findPicture(art.file, found => {
+    img.src = found.src;
+    fig.style.setProperty("--r", found.naturalWidth / found.naturalHeight || 1);
+  });
+  return { art, img, fig, button };
+}
+
+function detailLine(art) {
+  return el("span", [art.medium, art.year].filter(Boolean).join(", "));
+}
+
+/* First picture goes on the first screen. The rest hang high-low, low-high. */
+function hang(works) {
+  if (!works.length) return;
+  $("stage").append(works[0].fig);
+  const pattern = ["a", "b", "solo"];
+  let i = 1, n = 0;
+  while (i < works.length) {
+    let kind = pattern[n++ % pattern.length];
+    if (i === works.length - 1) kind = "solo";
+    const row = el("div", "", "row " + kind);
+    const count = kind === "solo" ? 1 : 2;
+    works.slice(i, i + count).forEach(w => row.append(w.fig));
+    $("rows").append(row);
+    i += count;
+  }
+}
+
+/* Large view */
+function setUpViewer(works) {
+  const dialog = $("viewer");
+  let now = 0;
+  const show = n => {
+    now = (n + works.length) % works.length;
+    const { art, img } = works[now];
+    $("viewer-img").src = img.src;
+    $("viewer-img").alt = art.title;
+    const card = $("viewer-card");
+    card.replaceChildren(el("b", art.title), detailLine(art));
+    if (art.story) card.append(el("p", art.story));
+  };
+  works.forEach((w, n) => w.button.onclick = () => { show(n); dialog.showModal(); });
+  $("prev").onclick = () => show(now - 1);
+  $("next").onclick = () => show(now + 1);
+  $("close").onclick = () => dialog.close();
+  dialog.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") show(now - 1);
+    if (e.key === "ArrowRight") show(now + 1);
+  });
+}
+
+/* Sample pictures, shown until a real file is found. */
+function placeholder(i, file) {
+  const ratios = [1.5, .78, 1.4, 1, 1.45, 1.75, 1.3, .8, .76, 1.4, .8];
+  const ratio = ratios[i % ratios.length];
+  const h = 600, w = Math.round(h * ratio);
+  const rect = (x, y, a, b, c) => `<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${c}"/>`;
+  const circ = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  const path = (d, c) => `<path d="${d}" fill="${c}"/>`;
+  const many = (n, f) => Array.from({ length: n }, (_, k) => f(k)).join("");
+  const ball = "url(#ball)", side = "url(#side)", down = "url(#down)", up = "url(#up)", D = "#161616";
+  const art = [
+    () => rect(0, 0, w, h, down) + circ(w * .62, 270, 170, ball) + path(`M0 430Q${w * .3} 330 ${w * .6} 440T${w} 420V600H0Z`, "#0c0c0c"),
+    () => rect(0, 0, w, h, D) + many(5, k => rect(w * .1 + k * w * .165, 90, w * .14, 510, side)),
+    () => rect(0, 0, w, h, up) + many(3, k => circ(w * (.24 + k * .26), 330, 120, ball)),
+    () => rect(0, 0, w, h, D) + many(6, k => circ(300, 300, 270 - k * 45, k % 2 ? "#1c1c1c" : side)),
+    () => rect(0, 0, w, h, down) + path(`M${w * .5} 90L${w * .82} 520H${w * .5}Z`, "#101010") + path(`M${w * .5} 90L${w * .18} 520H${w * .5}Z`, side),
+    () => rect(0, 0, w, h, D) + many(7, k => path(`M0 ${70 + k * 80}Q${w * .25} ${k * 80 - 10} ${w * .5} ${70 + k * 80}T${w} ${70 + k * 80}V${130 + k * 80}Q${w * .75} ${190 + k * 80} ${w * .5} ${120 + k * 80}T0 ${120 + k * 80}Z`, down)),
+    () => rect(0, 0, w, h, up) + path(`M${w * .3} 600V300A${w * .2} ${w * .2} 0 0 1 ${w * .7} 300V600Z`, "#0d0d0d") + circ(w * .5, 470, 60, ball),
+    () => rect(0, 0, w, h, side) + path(`M0 600L${w} 0V600Z`, D) + circ(w * .5, 300, 110, ball),
+    () => rect(0, 0, w, h, D) + many(12, k => circ(w * (.2 + (k % 3) * .3), 110 + Math.floor(k / 3) * 135, 50, ball)),
+    () => rect(0, 0, w, h, down) + rect(0, 0, w * .5, h, D) + path(`M${w * .5} 90A210 210 0 0 0 ${w * .5} 510Z`, side) + path(`M${w * .5} 90A210 210 0 0 1 ${w * .5} 510Z`, "#111"),
+    () => rect(0, 0, w, h, down) + path(`M${w * .1} 600C${w * .1} 430 ${w * .9} 430 ${w * .9} 600Z`, "#0e0e0e") + circ(w * .5, 280, 115, ball),
+  ][i % 11]();
+  const grad = (id, how, a, b) => `<linearGradient id="${id}" ${how}><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const defs = `<defs><radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop stop-color="#f2f2f2"/><stop offset=".45" stop-color="#8b8b8b"/><stop offset="1" stop-color="#111"/></radialGradient>` +
+    grad("side", "", "#d8d8d8", "#262626") + grad("down", 'x2="0" y2="1"', "#8f8f8f", "#1d1d1d") + grad("up", 'x2="0" y2="1"', "#242424", "#8a8a8a") + `</defs>`;
+  const safe = file.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const tag = `<rect x="16" y="16" width="${safe.length * 13 + 28}" height="40" fill="#000"/>` +
+              `<text x="30" y="43" font-family="Courier New, monospace" font-size="21" fill="#fff">${safe}</text>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${defs}${art}${tag}</svg>`;
+  return { ratio: w / h, src: "data:image/svg+xml," + encodeURIComponent(svg) };
+}
+</script>
+</body>
+</html>
